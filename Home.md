@@ -21,5 +21,3 @@ Curtiu? Pra testar é fácil:
 3.  Executa o script!
 
 Você vai ver a imagem original, a versão em tons de cinza e, claro, a minha obra em preto e branco!
-
-Foi uma baita experiência de aprendizado. Espero que curtam! 😉
