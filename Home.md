@@ -1,23 +1,38 @@
-# 🎨 Meu Primeiro Mergulho no Processamento de Imagens!
+# 🎨 Processamento Básico de Imagens: Tons de Cinza e Binarização
 
-E aí, galera! Saca só o que eu aprontei por aqui: um projetinho onde eu transformo imagens coloridas em preto e branco. Mas não é só isso! A grande sacada é que eu **fiz toda a lógica da transformação dos pixels na mão**, sem usar aquelas bibliotecas famosas de processamento de imagem.
+Este projeto explora operações fundamentais no processamento digital de imagens: a conversão de uma imagem colorida para tons de cinza e, posteriormente, a binarização (transformação em preto e branco).
 
-Por que fazer isso? Pra entender de verdade como as coisas funcionam por baixo do capô! A `Pillow` (que é ótima!) só me ajudou a abrir a imagem e a mostrar o resultado final.
+O diferencial desta implementação reside na construção da **lógica principal das transformações de pixels a partir do zero**, sem a utilização de bibliotecas de processamento de imagem de alto nível, como `OpenCV` ou `Pillow`, para os cálculos centrais. Esta abordagem visa aprofundar o entendimento dos algoritmos subjacentes. A biblioteca `Pillow` é empregada apenas para as funcionalidades de carregamento e exibição das imagens.
 
-## O Que Eu Aprendi:
+## Conceitos Abordados:
 
-1.  **De Colorido para Cinza:** Peguei cada pixel RGB e calculei um valor único de cinza pra ele, usando essa fórmula aqui:
+1.  **Conversão para Tons de Cinza (Grayscale):**
+    Uma imagem colorida é composta por canais Vermelho (R), Verde (G) e Azul (B). Para convertê-la para tons de cinza, o valor de intensidade de cada pixel é calculado com base em uma média ponderada desses canais. A fórmula de luminância utilizada é:
     $L = 0.299 \times R + 0.587 \times G + 0.114 \times B$
-    Simples, né? Mas faz toda a diferença!
+    Onde $L$ é o valor do pixel em tons de cinza (0 a 255).
 
-2.  **De Cinza para P&B (Binarização):** Depois, para deixar a imagem só em preto e branco, eu escolhi um "limiar". Tudo que era mais escuro que esse limite virou preto, e o resto, branco. É tipo um "sim ou não" para cada pixel!
+2.  **Binarização (Preto e Branco):**
+    Após a conversão para tons de cinza, a imagem pode ser simplificada para conter apenas duas cores: preto (0) e branco (255). Este processo envolve a aplicação de um **limiar (threshold)**:
+    * Se o valor de um pixel em tons de cinza for **menor** que o limiar definido, ele se torna **preto (0)**.
+    * Se for **igual ou maior** que o limiar, ele se torna **branco (255)**.
+    A escolha do limiar é crucial para o resultado da imagem binarizada.
 
-## Como Rodar:
+## Estrutura e Execução:
 
-Curtiu? Pra testar é fácil:
+O código é composto por funções Python que operam diretamente sobre representações de pixels em listas (matrizes de valores).
 
-1.  Joga a `14.jpg` na mesma pasta do código (ou faz o upload no Colab).
-2.  Se não tiver, `pip install Pillow`.
-3.  Executa o script!
+* `converter_para_tons_de_cinza(imagem_colorida_pixels)`: Transforma uma matriz de pixels RGB em uma matriz de pixels em tons de cinza.
+* `binarizar_imagem(imagem_cinza_pixels, limiar)`: Converte uma matriz de pixels em tons de cinza para uma matriz binarizada (0 ou 255) com base em um limiar.
 
-Você vai ver a imagem original, a versão em tons de cinza e, claro, a minha obra em preto e branco!
+O script principal realiza o carregamento da imagem (`14.jpg`) utilizando a `Pillow`, extrai seus dados de pixel, aplica as funções de processamento desenvolvidas e, por fim, exibe as imagens resultantes (original, em tons de cinza e binarizada) no ambiente de execução.
+
+### Como Executar:
+
+1.  Faça o upload da imagem `14.jpg` para o diretório do projeto (ou para o ambiente do Google Colab).
+2.  Instale a biblioteca `Pillow` (se necessário):
+    ```bash
+    pip install Pillow
+    ```
+3.  Execute o script Python.
+
+As imagens processadas serão exibidas.
