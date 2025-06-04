@@ -36,3 +36,5 @@ O script principal realiza o carregamento da imagem (`14.jpg`) utilizando a `Pil
 3.  Execute o script Python.
 
 As imagens processadas serão exibidas.
+
+[link: ](https://colab.research.google.com/drive/1wfoZJ0WhcyKeWTD-3YdQGMpqCQN9_YMj)
